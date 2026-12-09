@@ -6,9 +6,9 @@ const cases=[
 ['Developer','IP Address Parser','192.168.1.10','private'],
 ['Developer','Chmod Calculator','755','rwx'],
 ['Data','JSON to CSV','[{"name":"Ada","age":37}]','name,age'],
-['Data','Data Profiler','name,age\\nAda,37','rowCount'],
-['Data','TSV to CSV','a\\tb\\n1\\t2','a,b'],
-['Data','CSV Merger','a,b\\n1,2','1,2'],
+['Data','Data Profiler','name,age\nAda,37','rowCount'],
+['Data','TSV to CSV','a\tb\n1\t2','a,b'],
+['Data','CSV Merger','a,b\n1,2','1,2'],
 ['Data','JSON Schema Validator','{\"name\":\"Ada\"}','Valid against'],
 ['Data','XML to JSON','<root><name>Ada</name></root>','Ada'],
 ['Data','JSON to XML','{\"name\":\"Ada\"}','<name>Ada</name>'],
@@ -26,7 +26,7 @@ test('Implemented text and data utilities execute',async({page})=>{
   await page.locator('[data-cat="'+category+'"]').click();
   const card=page.locator('.card').filter({has:page.getByRole('heading',{name,exact:true})});
   await expect(card,name+' card').toHaveCount(1);await card.getByRole('button').click();
-  await page.locator('#tt-in').fill(input);if(name==='CSV Merger')await page.locator('#tt-opt input').fill('a,b\\n3,4');if(name==='JSON Schema Validator')await page.locator('#tt-opt input').fill('{\"type\":\"object\",\"required\":[\"name\"]}');if(name==='UTM Link Builder')await page.locator('#tt-opt input').first().fill('google');await page.locator('#tt-run').click();
+  await page.locator('#tt-in').fill(input);if(name==='CSV Merger')await page.locator('#tt-opt input').fill('a,b\n3,4');if(name==='JSON Schema Validator')await page.locator('#tt-opt input').fill('{\"type\":\"object\",\"required\":[\"name\"]}');if(name==='UTM Link Builder')await page.locator('#tt-opt input').first().fill('google');await page.locator('#tt-run').click();
   await expect(page.locator('#tt-status'),name+' completion').toContainText('Completed in your browser.');
   if(expected)expect(await page.locator('#tt-out').inputValue(),name+' output').toContain(expected);
   expect(errors).toEqual([]);await page.locator('#close').click();
