@@ -22,7 +22,7 @@ test('Implemented text and data utilities execute',async({page})=>{
   await page.locator('[data-cat="'+category+'"]').click();
   const card=page.locator('.card').filter({has:page.getByRole('heading',{name,exact:true})});
   await expect(card,name+' card').toHaveCount(1);await card.getByRole('button').click();
-  await page.locator('#tt-in').fill(input);await page.locator('#tt-run').click();
+  await page.locator('#tt-in').fill(input);if(name==='UTM Link Builder')await page.locator('#tt-opt input').first().fill('google');await page.locator('#tt-run').click();
   await expect(page.locator('#tt-status'),name+' completion').toContainText('Completed in your browser.');
   if(expected)expect(await page.locator('#tt-out').inputValue(),name+' output').toContain(expected);
   expect(errors).toEqual([]);await page.locator('#close').click();
