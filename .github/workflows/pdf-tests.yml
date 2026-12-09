@@ -1,4 +1,4 @@
-name: PDF browser tests
+name: Tech Toolkit browser tests
 on:
   push:
     branches: [main]
