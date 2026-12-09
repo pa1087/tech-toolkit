@@ -11,7 +11,7 @@ test('Image tools process real browser image files',async({page})=>{
   await expect(card,name+' card').toHaveCount(1);
   await card.getByRole('button').click();
   await page.locator('#imgFile').setInputFiles({name:'pixel.png',mimeType:'image/png',buffer:png});
-  if(name==='Image Cropper'){await page.locator('#x').fill('0');await page.locator('#y').fill('0');await page.locator('#width').fill('1');await page.locator('#height').fill('1')}
+  if(name==='Image Border Tool')await page.locator('#width').fill('1');\n  if(name==='Image Cropper'){await page.locator('#x').fill('0');await page.locator('#y').fill('0');await page.locator('#width').fill('1');await page.locator('#height').fill('1')}
   await page.locator('#imgRun').click();
   await expect(page.locator('#imgStatus'),name+' status').toContainText(/Completed in your browser|Original dimensions/,{timeout:15000});
   if(name!=='Image Aspect Ratio')await expect(page.locator('#imgResult img'),name+' output preview').toBeVisible();
