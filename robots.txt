@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://techtoolkit-59p.pages.dev/sitemap.xml
