@@ -28,7 +28,9 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
 
 test('PDF tools open and execute their advertised browser workflow', async ({ page }) => {
   const errors=[];
-  page.on('pageerror', e=>errors.push(e.stack || e.message));
+  page.on('pageerror', e=>errors.push({kind:'pageerror',name:e.name,message:e.message,stack:e.stack,keys:Object.getOwnPropertyNames(e)}));
+  page.on('console', msg=>{if(msg.type()==='error')errors.push({kind:'console',text:msg.text(),location:msg.location()});});
+  page.on('requestfailed', req=>errors.push({kind:'requestfailed',url:req.url(),failure:req.failure()}));
   await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
   await page.locator('[data-cat="PDF"]').click();
   const pdf=await makePdf('first');
@@ -55,7 +57,7 @@ test('PDF tools open and execute their advertised browser workflow', async ({ pa
     await expect(page.locator('#pdfStatus'),name+' completion status').not.toHaveText(/Loading PDF tools|^$/,{timeout:30000});
     const status=await page.locator('#pdfStatus').innerText();
     expect(status, name+' must not show a runtime error').toContain('Completed in your browser.');
-    if (errors.length) throw new Error(name+' browser exception(s):\\n'+errors.join('\\n---\\n'));
+    if (errors.length) throw new Error(name+' browser diagnostics:\\n'+JSON.stringify(errors,null,2));
     await page.locator('#pdfClear').click();
     await page.locator('#close').click();
   }
