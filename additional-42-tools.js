@@ -26,7 +26,7 @@ if(n==="Color Mix Calculator"){let c=t.match(/[0-9a-fA-F]{6}/g)||[];if(c.length<
 if(n==="CSS Aspect Ratio Generator"){let a=nums(s);if(a.length<2||!a[1])throw Error("Enter width,height.");return "aspect-ratio: "+a[0]+" / "+a[1]+";"}
 if(n==="CSS Filter Generator")return "filter: blur("+(e.blur||0)+"px) saturate("+(e.saturate||100)+"%) brightness("+(e.brightness||100)+"%);";
 if(n==="MIME Type Checker"){let x=t.toLowerCase().replace(/^.*\./,""),m={pdf:"application/pdf",json:"application/json",csv:"text/csv",txt:"text/plain",html:"text/html",css:"text/css",js:"text/javascript",png:"image/png",jpg:"image/jpeg",gif:"image/gif",webp:"image/webp",svg:"image/svg+xml",zip:"application/zip",mp3:"audio/mpeg",mp4:"video/mp4"};return m[x]||"Unknown MIME type"}
-if(n==="File Extension Normalizer")return l.map(x=>x.replace(/[^A-Za-z0-9._-]/g,"_").replace(/\.([^.]+)$/,(m,e)=>"."+e.toLowerCase())).join("\n");
+if(n==="File Extension Normalizer")return l.map(x=>x.replace(/[^A-Za-z0-9._-]/g,"_").toLowerCase()).join("\n");
 if(n==="Date Difference Calculator"||n==="Days Between Dates"){let a=t.split(/[,s]+/).map(x=>new Date(x));if(a.length<2||isNaN(a[0])||isNaN(a[1]))throw Error("Enter two dates separated by a comma.");let days=Math.abs(a[1]-a[0])/86400000;return JSON.stringify({days,wholeDays:Math.floor(days),weeks:(days/7).toFixed(2)},null,2)}
 if(n==="Time Duration Converter"){let v=Number(t);if(!Number.isFinite(v))throw Error("Enter seconds.");return JSON.stringify({seconds:v,minutes:v/60,hours:v/3600,days:v/86400},null,2)}
 if(n==="Percentage of Number"){let a=nums(s);if(a.length<2)throw Error("Enter amount,percentage.");return String(a[0]*a[1]/100)}
