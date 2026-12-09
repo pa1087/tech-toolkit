@@ -12,7 +12,7 @@ const groups = {
 const supported = new Set(Object.values(groups).flat());
 const parseCSV = s => {let a=[],r=[],v="",q=false;for(let i=0;i<s.length;i++){let c=s[i];if(q){if(c==='"'&&s[i+1]==='"'){v+='"';i++}else if(c==='"')q=false;else v+=c}else if(c==='"')q=true;else if(c===","){r.push(v);v=""}else if(c==="\n"){r.push(v);a.push(r);r=[];v=""}else if(c!=="\r")v+=c}r.push(v);if(r.some(x=>x))a.push(r);return a};
 const csvOut = rows => rows.map(r=>r.map(x=>{x=String(x??"");return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}).join(",")).join("\n");
-function run(n,s,e){let t=s.trim(),w=t?t.split(/\s+/):[],l=s.split(/\r?\n/),a=t.split(/[ ,]+/).map(Number),x=a[0]||0,y=a[1]||0,z=a[2]||0;
+async function run(n,s,e){let t=s.trim(),w=t?t.split(/\s+/):[],l=s.split(/\r?\n/),a=t.split(/[ ,]+/).map(Number),x=a[0]||0,y=a[1]||0,z=a[2]||0;
 if(n==="Text Deduplicator")return [...new Set(l)].join("\n");
 if(n==="Line Sorter")return l.sort().join("\n");
 if(n==="Line Reverser")return l.reverse().join("\n");
