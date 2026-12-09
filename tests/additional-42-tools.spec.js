@@ -38,7 +38,7 @@ const cases=[
 ['CTA Generator','toolkit','Save this'],
 ['SRT Duration Calculator','1\n00:00:00,000 --> 00:00:02,000\nHello','2.000'],
 ['Subtitle Line Counter','1\n00:00:00,000 --> 00:00:02,000\nHello','subtitleBlocks'],
-['Video Storage Calculator','10,3600','4500000'],
+['Video Storage Calculator','10,3600','4500000000'],
 ['Resume Bullet Metrics','Improved uptime','quantify impact'],
 ['Interview STAR Formatter','Improved service reliability','SITUATION'],
 ['Skill Gap Prioritizer','Kubernetes\nTerraform','Kubernetes']
