@@ -4,7 +4,7 @@ test('Image tools process real browser image files',async({page})=>{
  const errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
- const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/S9sAAAAASUVORK5CYII=','base64');
+ const pngData=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=2;c.height=2;const x=c.getContext('2d');x.fillStyle='#336699';x.fillRect(0,0,2,2);return c.toDataURL('image/png').split(',')[1]});const png=Buffer.from(pngData,'base64');
  await page.locator('[data-cat="Images"]').click();
  for(const name of names){
   const card=page.locator('.card').filter({has:page.getByRole('heading',{name,exact:true})});
